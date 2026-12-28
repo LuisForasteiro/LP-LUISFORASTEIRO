@@ -30,7 +30,7 @@ Objetivo: ser encontrado. Quando alguém (recrutador, cliente ou uma IA como Cha
 - [x] Hero A escolhido; B e C guardados em `extras/hero-variants/`
 - [ ] **Trocar os projetos pessoais** da seção 05 pelos definitivos
 - [ ] **Projetos que participou nas empresas** (como funcionavam, resultado): virar estudos de caso dentro de cada experiência ou em `/casos`
-- [ ] **Anti-clone** (`.claude/prompts/anti-clone.md`): decidir o escopo (ver "Decisões registradas")
+- [x] Anti-clone: decidido manter só as proteções compatíveis com SEO (headers, CSP). Modo prévia não será aplicado
 - [ ] Passo a passo do **CI/CD na Cloudflare** (deploy automático a cada push), explicado em detalhe
 
 ## Fase 1 — Indexação (semana 1)
