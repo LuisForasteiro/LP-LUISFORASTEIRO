@@ -88,6 +88,8 @@ export function initStackBand() {
     group.addEventListener("mouseleave", () => stack.classList.remove("has-focus"));
   });
 
+  initStackFlow(stack);
+
   if (prefersReducedMotion()) return;
   const chips = [...stack.querySelectorAll(".chips li")];
   let isVisible = false;
@@ -100,6 +102,36 @@ export function initStackBand() {
   }, 900);
 }
 
+/* Automate → Build → Move → Ship → Principles: one step active at a time,
+   the pulse on the flow line travels with it. Hovering a step jumps to it. */
+const STEP_MS = 2800;
+
+function initStackFlow(stack) {
+  const steps = [...stack.querySelectorAll("[data-step]")];
+  const pulse = stack.querySelector(".stack__pulse");
+  if (!steps.length) return;
+  let current = 0;
+  let timer = 0;
+
+  const activate = (index) => {
+    current = index;
+    steps.forEach((s, i) => s.classList.toggle("is-active", i === index));
+    pulse?.style.setProperty("--step", String(index));
+  };
+  const schedule = () => {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (!document.hidden) activate((current + 1) % steps.length);
+    }, STEP_MS);
+  };
+
+  activate(0);
+  if (prefersReducedMotion()) return;
+
+  steps.forEach((s, i) => s.addEventListener("mouseenter", () => { activate(i); schedule(); }));
+  new IntersectionObserver(([e]) => (e.isIntersecting ? schedule() : clearInterval(timer)), { threshold: 0.2 }).observe(stack);
+}
+
 /* ---------- footer: split letters, fit to width, staggered reveal, magnetic lift ---------- */
 export function initBigName() {
   const root = document.querySelector("[data-bigname]");
@@ -109,11 +141,12 @@ export function initBigName() {
 
   lines.forEach((line) => {
     const text = line.textContent;
+    const accentFrom = Number(line.dataset.accentFrom ?? Infinity);
     line.textContent = "";
     line.setAttribute("aria-hidden", "true");
-    [...text].forEach((char) => {
+    [...text].forEach((char, pos) => {
       const span = document.createElement("span");
-      span.className = "ch";
+      span.className = pos >= accentFrom ? "ch ch--accent" : "ch";
       span.textContent = char === " " ? "\u00a0" : char;
       span.style.setProperty("--i", String(index++));
       line.append(span);

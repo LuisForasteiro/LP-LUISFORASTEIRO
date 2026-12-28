@@ -14,7 +14,7 @@ const EN = {
   "nav.cta": "Get in touch →",
   "nav.menu": "Open menu",
 
-  "hero.eyebrow": "Luis Felipe Bezerra — RPA &amp; Backend Python Developer",
+  "hero.eyebrow": "Luis Felipe Silva Bezerra — RPA &amp; Backend Python Developer",
   "hero.title": "Manual work becomes a <em>system</em> that runs itself.",
   "hero.lede":
     "For 5+ years I've been building RPA bots, APIs and integrations in Python for healthcare, legal, finance and retail companies. Fewer repetitive clicks, more trustworthy data.",
@@ -79,7 +79,7 @@ const EN = {
   "month.oct": "Oct",
   "month.may": "May",
 
-  "stack.title": "Tools that <em>show up in the work</em>.",
+  "stack.title": "Tools that <span class=\"accent\">show up in the work</span>.",
   "stack.automate": "Automate",
   "stack.build": "Build",
   "stack.move": "Move data",

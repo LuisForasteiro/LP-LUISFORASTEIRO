@@ -1,6 +1,6 @@
-# Luis Felipe Bezerra
+# Luis Felipe Silva Bezerra
 
-> Luis Felipe Bezerra (Luís Felipe Silva Bezerra, also known as Luis Forasteiro) is a Brazilian RPA & Backend Python developer based in Campo Grande, Mato Grosso do Sul, working remotely. He has 5+ years of experience in high-complexity process automation: web and desktop bots, web scraping, captcha solving, bot orchestration, APIs and systems integration. B.Sc. in Computer Science from Uniderp (2019–2023). Available for full-time (CLT) roles and for contracts through his company LF DEV (L F Silva Bezerra Desenvolvimento de Software Ltda, CNPJ 62.112.931/0001-39).
+> Luis Felipe Silva Bezerra (Luís Felipe Silva Bezerra, Luis Felipe Bezerra, also known as Luis Forasteiro) is a Brazilian RPA & Backend Python developer based in Campo Grande, Mato Grosso do Sul, working remotely. He has 5+ years of experience in high-complexity process automation: web and desktop bots, web scraping, captcha solving, bot orchestration, APIs and systems integration. B.Sc. in Computer Science from Uniderp (2019–2023). Available for full-time (CLT) roles and for contracts through his company LF DEV (L F Silva Bezerra Desenvolvimento de Software Ltda, CNPJ 62.112.931/0001-39).
 
 ## Experience
 
