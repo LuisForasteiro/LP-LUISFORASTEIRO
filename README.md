@@ -39,6 +39,8 @@ npm run dev            # http://localhost:8788 (site + /api/contact)
 
 O `npm run dev` lê o `.env` automaticamente. Com as variáveis vazias o site funciona normalmente, mas o formulário responde "não consegui enviar" (`not_configured`), que é o comportamento esperado.
 
+**Comparar opções de hero:** no localhost aparece um seletor `hero A B C` no canto inferior esquerdo. Também dá para abrir direto com `?hero=b` ou `?hero=c`. Em produção o seletor não aparece.
+
 **Checklist de validação local**
 - [ ] Hero com animação, relógio BRT na lateral direita (desktop)
 - [ ] Botão PT / EN troca todos os textos, e a escolha fica salva ao recarregar

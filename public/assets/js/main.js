@@ -1,14 +1,7 @@
 import { initI18n } from "./i18n.js";
 import { initPipeline } from "./pipeline.js";
 import { initContactForm } from "./contact-form.js";
-
-function initHeader() {
-  const header = document.querySelector("[data-header]");
-  if (!header) return;
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-}
+import { initHeader, initStackBand, initBigName, initHeroSwitch, createCounter } from "./effects.js";
 
 function initMobileMenu() {
   const toggle = document.querySelector("[data-menu-toggle]");
@@ -19,7 +12,6 @@ function initMobileMenu() {
     toggle.setAttribute("aria-expanded", String(isOpen));
     menu.hidden = !isOpen;
   };
-
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   menu.addEventListener("click", (event) => {
     if (event.target.closest("a")) setOpen(false);
@@ -29,38 +21,18 @@ function initMobileMenu() {
   });
 }
 
-function initActiveNav() {
-  const links = [...document.querySelectorAll(".nav a")];
-  const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-  if (!sections.length) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${entry.target.id}`));
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  sections.forEach((s) => observer.observe(s));
-}
-
 function initReveal() {
   const items = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("is-in"));
     return;
   }
-
-  // stagger siblings that share a parent
-  const groups = new Map();
+  const counts = new Map();
   items.forEach((el) => {
-    const siblings = groups.get(el.parentElement) ?? [];
-    el.style.setProperty("--reveal-delay", `${Math.min(siblings.length, 6) * 80}ms`);
-    groups.set(el.parentElement, [...siblings, el]);
+    const n = counts.get(el.parentElement) ?? 0;
+    el.style.setProperty("--reveal-delay", `${Math.min(n, 6) * 80}ms`);
+    counts.set(el.parentElement, n + 1);
   });
-
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -81,11 +53,21 @@ function initClock() {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
-    timeZone: "America/Sao_Paulo",
+    timeZone: "America/Campo_Grande",
   });
   const tick = () => (el.textContent = fmt.format(new Date()));
   tick();
   setInterval(tick, 1000);
+}
+
+function initFaq() {
+  // only one answer open at a time keeps the list scannable
+  const items = document.querySelectorAll("[data-faq] details");
+  items.forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (d.open) items.forEach((other) => other !== d && (other.open = false));
+    })
+  );
 }
 
 function initYear() {
@@ -95,9 +77,21 @@ function initYear() {
 initI18n();
 initHeader();
 initMobileMenu();
-initActiveNav();
 initReveal();
 initClock();
+initFaq();
 initYear();
+initStackBand();
+initBigName();
+initHeroSwitch();
 initPipeline(document.querySelector("[data-pipeline]"));
+initPipeline(document.querySelector("[data-pipeline-panel]"), {
+  theme: "dark",
+  gateRatio: 0.5,
+  lanes: 7,
+  padTop: 0.24,
+  padBottom: 0.24,
+  densityDesktop: 0.0007,
+  onProcessed: createCounter(),
+});
 initContactForm(document.querySelector("[data-contact-form]"));

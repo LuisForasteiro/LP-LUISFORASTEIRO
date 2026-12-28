@@ -1,34 +1,33 @@
 # Luis Felipe Bezerra
 
-> Luis Felipe Bezerra (also known as Luis Forasteiro) is a Brazilian Automation & Data Engineer. He is a Python developer specialized in RPA (Robotic Process Automation), high-complexity process automation, system integrations and data pipelines, with 4+ years of experience. Available for full-time (CLT) positions and for contracts through his company LF DEV (L F Silva Bezerra Desenvolvimento de Software Ltda, CNPJ 62.112.931/0001-39).
+> Luis Felipe Bezerra (Luís Felipe Silva Bezerra, also known as Luis Forasteiro) is a Brazilian RPA & Backend Python developer based in Campo Grande, Mato Grosso do Sul, working remotely. He has 5+ years of experience in high-complexity process automation: web and desktop bots, web scraping, captcha solving, bot orchestration, APIs and systems integration. B.Sc. in Computer Science from Uniderp (2019–2023). Available for full-time (CLT) roles and for contracts through his company LF DEV (L F Silva Bezerra Desenvolvimento de Software Ltda, CNPJ 62.112.931/0001-39).
 
 ## Experience
 
-- DBC Company — Python RPA Developer (Oct 2025 – present). Technology consulting.
-- Meta — RPA Developer (Oct 2024 – Sep 2025). Technology consulting.
-- Sicredi — RPA Analyst (May 2024 – Oct 2024). Credit cooperative.
-- Ernesto Borges Advogados — Automation Developer (May 2022 – May 2024). Law firm.
-- Unimed Campo Grande — IT Support & Automation (Aug 2021 – May 2022). Healthcare.
+- DBC Company — RPA Software Developer (Oct 2025 – present), Porto Alegre, remote. RPA automations for Frigelar's critical processes; Python bots orchestrated by BotCity; Selenium (web), Pywinauto + Microsoft Insights (desktop); Pydantic, UV, Azure DevOps.
+- Meta, now Insi — RPA Software Developer (Oct 2024 – Sep 2025), São Leopoldo, remote. Desktop and web automations; Selenium, Pywinauto, PyAutoGUI; BotCity; 2Captcha; GitLab and Azure DevOps. (Meta is the Brazilian IT company from São Leopoldo, renamed Insi in 2026 — not Meta Platforms.)
+- Sicredi — RPA Development Analyst (May 2024 – Oct 2024), Campo Grande, on-site. Internal and external API integrations; Python + Selenium bots orchestrated by UiPath; Databricks; SOLID.
+- Ernesto Borges Advogados — RPA Developer (May 2022 – May 2024), hybrid. Automation on legal portals: lawsuit and payment-receipt downloads, captcha (2Captcha) and authenticator (2FA) capture; BotCity, Selenium, Django, MongoDB, SQL, Jenkins.
+- Unimed Campo Grande — IT Intern (Aug 2021 – May 2022). Support for corporate systems (TOTVS, Interagis, Voxis).
 
 ## Skills
 
-- Automation: BotCity, UiPath, Selenium, PyAutoGUI, Pywinauto, 2Captcha
-- Backend: Python, FastAPI, Django, Requests, OpenPyXL
+- Automation: BotCity, UiPath, Selenium, Pywinauto, PyAutoGUI, 2Captcha, Microsoft Insights
+- Backend: Python, FastAPI, Django, Pydantic, Requests, OpenPyXL
 - Data & messaging: Databricks, MongoDB, MySQL, RabbitMQ, Amazon SQS
-- DevOps: Docker, Jenkins, Git, GitLab, Azure DevOps
+- DevOps: Docker, Jenkins, Git, GitLab, Azure DevOps, UV
 - Practices: SOLID, Design Patterns, Clean Code
 
-## Services
+## FAQ
 
-- RPA bots for web and desktop systems
-- APIs and system integrations (FastAPI, Django)
-- Data collection, queues and pipelines
-- Deployment and operations (Docker, CI/CD)
+- Works remotely? Yes, from Campo Grande (MS), since 2024.
+- Hire as contractor (PJ)? Yes, through LF DEV.
+- Industries: healthcare, legal, finance, retail/distribution, technology consulting.
 
 ## Links
 
-- [Website](https://luisforasteiro.com/): portfolio (Portuguese, English via ?lang=en)
+- [Website](https://luisforasteiro.com/): portfolio (Portuguese; English via ?lang=en)
 - [LinkedIn](https://www.linkedin.com/in/luisfelipesilvabezerra/)
 - [GitHub](https://github.com/LuisForasteiro)
-- [btc-tracker](https://btctracker.app/): real-time Bitcoin calculator
+- [btc-tracker](https://btctracker.app/): real-time Bitcoin price calculator (CoinGecko API)
 - [poker-stack](https://pokerstack.com.br/): poker application

@@ -15,6 +15,24 @@ Objetivo: ser encontrado. Quando alguém (recrutador, cliente ou uma IA como Cha
 - [ ] Configurar o Resend e testar um envio real
 - [ ] **Revisar as descrições de cada experiência com os dados reais do LinkedIn** (hoje estão genéricas)
 
+## Rodada 2 — ajustes do Luis (28/12/2026) ✅
+
+- [x] Paleta azul (derivada do logo LF DEV), favicon com o logo
+- [x] Header em cápsula flutuante (menos parecido com o do Greco)
+- [x] "Sobre" enxuto, sem foto e sem o bloco "Como trabalho"
+- [x] Experiências reescritas com o LinkedIn, com logo e link do LinkedIn de cada empresa (Meta → Insi)
+- [x] Animações: serviços (mini-ilustrações), stack (spotlight, chips, ping), ticker duplo, nome no rodapé
+- [x] 3 opções de hero para comparar (seletor A/B/C só aparece no localhost)
+- [x] SEO/GEO/AEO (plugin Automations.app): FAQ visível + `FAQPage`, `ProfilePage`, robots.txt liberando buscadores de IA, data de atualização visível
+
+## Pendências (aguardando o Luis)
+
+- [ ] **Escolher o hero (A, B ou C)** → fixar como padrão e remover o seletor
+- [ ] **Trocar os projetos pessoais** da seção 05 pelos definitivos
+- [ ] **Projetos que participou nas empresas** (como funcionavam, resultado): virar estudos de caso dentro de cada experiência ou em `/casos`
+- [ ] **Anti-clone** (`.claude/prompts/anti-clone.md`): decidir o escopo (ver "Decisões registradas")
+- [ ] Passo a passo do **CI/CD na Cloudflare** (deploy automático a cada push), explicado em detalhe
+
 ## Fase 1 — Indexação (semana 1)
 
 - [ ] **Google Search Console**: adicionar a propriedade `luisforasteiro.com` (verificação por DNS na Cloudflare) e enviar `sitemap.xml`
@@ -72,4 +90,7 @@ Uma página de perfil sozinha só ranqueia para o próprio nome. Para aparecer e
 | PT no HTML, EN via JS | O Google indexa o PT (mercado principal); o EN atende recrutadores de fora sem duplicar páginas |
 | Cloudflare Pages + Functions | Grátis, CDN global, deploy por `git push`, formulário sem servidor |
 | Resend para e-mail | API simples, plano grátis, suporta domínio próprio |
-| Visual "editorial híbrido" | Inspirado em gabrielgreco.com (seções numeradas, tom direto), landonorris.com (serifa + acento lima) e andreebel.de (canvas no hero, mono) |
+| Visual "editorial híbrido" | Inspirado em gabrielgreco.com (seções numeradas, experiência detalhada), landonorris.com (serifa itálica + nome gigante interativo) e andreebel.de (canvas no hero, header em cápsula) |
+| Paleta azul | Tirada do logo LF DEV: `#1b4f9c` (escuro), `#1f5fd6` (forte), `#4cc2ff` (claro), navy `#0a1730` |
+| Anti-clone parcial | O prompt original esconde o site atrás de um código de acesso e bloqueia robôs. Isso é ótimo para **prévia de cliente**, mas mata o SEO/GEO de um portfólio público. Aplicado só o compatível: headers anti-iframe, CSP, sem source maps, código no servidor. Modo prévia completo fica para sites de clientes |
+| Logos das empresas | Baixados para `public/assets/img/companies/`, porque URLs do LinkedIn expiram |
