@@ -43,8 +43,8 @@ Objetivo: ser encontrado. Quando alguém (recrutador, cliente ou uma IA como Cha
 
 ## Fase 1 — Indexação (semana 1)
 
-- [ ] **Google Search Console**: adicionar a propriedade `luisforasteiro.com` (verificação por DNS na Cloudflare) e enviar `sitemap.xml`
-- [ ] **Bing Webmaster Tools**: importar do Search Console. O Bing alimenta o ChatGPT Search e o Copilot, então isso conta para GEO
+- [x] Google Search Console: propriedade de domínio verificada, sitemap processado, ProfilePage válido (28/12/2026)
+- [x] Bing Webmaster Tools importado do Search Console + Crawler Hints (IndexNow) ligado
 - [x] Cloudflare Web Analytics ativado (injetado pelo Pages)
 - [ ] Validar os dados estruturados em <https://search.google.com/test/rich-results> e em <https://validator.schema.org>
 - [ ] Testar a prévia de link no LinkedIn: <https://www.linkedin.com/post-inspector/>
@@ -55,7 +55,7 @@ Objetivo: ser encontrado. Quando alguém (recrutador, cliente ou uma IA como Cha
 Buscadores e IAs confiam em quem aparece **igual em todo lugar**.
 
 - [ ] Usar o mesmo nome, cargo e descrição curta no LinkedIn, no GitHub (bio + README de perfil) e no site
-- [ ] Colocar `https://luisforasteiro.com` no campo *website* do LinkedIn e do GitHub
+- [x] Link do site no LinkedIn, no perfil GitHub e no README de perfil
 - [ ] Criar o README de perfil no GitHub (`LuisForasteiro/LuisForasteiro`) com link para o site
 - [ ] Se houver: Google Business Profile da LF DEV, perfil no Workana ou 99Freelas, Stack Overflow e dev.to, sempre com o mesmo link
 
