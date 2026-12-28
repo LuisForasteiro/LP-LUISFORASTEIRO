@@ -1,7 +1,8 @@
 import { initI18n } from "./i18n.js";
 import { initPipeline } from "./pipeline.js";
 import { initContactForm } from "./contact-form.js";
-import { initHeader, initStackBand, initBigName, initHeroSwitch, createCounter } from "./effects.js";
+import { initHeader, initStackBand, initBigName } from "./effects.js";
+import { initWave } from "./wave.js";
 
 function initMobileMenu() {
   const toggle = document.querySelector("[data-menu-toggle]");
@@ -83,15 +84,6 @@ initFaq();
 initYear();
 initStackBand();
 initBigName();
-initHeroSwitch();
+initWave(document.querySelector("[data-wave]"));
 initPipeline(document.querySelector("[data-pipeline]"));
-initPipeline(document.querySelector("[data-pipeline-panel]"), {
-  theme: "dark",
-  gateRatio: 0.5,
-  lanes: 7,
-  padTop: 0.24,
-  padBottom: 0.24,
-  densityDesktop: 0.0007,
-  onProcessed: createCounter(),
-});
 initContactForm(document.querySelector("[data-contact-form]"));

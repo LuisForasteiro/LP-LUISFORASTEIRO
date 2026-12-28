@@ -1,4 +1,4 @@
-// Interaction layer: header capsule, stack band, footer name, hero variant switch.
+// Interaction layer: header capsule, stack section, footer name.
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -67,27 +67,13 @@ function initNavIndicator(header) {
   document.addEventListener("langchange", () => requestAnimationFrame(() => moveTo(active)));
 }
 
-/* ---------- dark band: cursor spotlight, focus dimming, chip stagger + random ping ---------- */
+/* ---------- stack: chip stagger, random ping, A→E flow ---------- */
 export function initStackBand() {
-  const band = document.querySelector("[data-spotlight]");
-  if (band) {
-    band.addEventListener("pointermove", (e) => {
-      const r = band.getBoundingClientRect();
-      band.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      band.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  }
-
   const stack = document.querySelector("[data-stack]");
   if (!stack) return;
   stack.querySelectorAll(".chips").forEach((list) => {
     [...list.children].forEach((li, i) => li.style.setProperty("--i", String(i)));
   });
-  stack.querySelectorAll(".stack__group").forEach((group) => {
-    group.addEventListener("mouseenter", () => stack.classList.add("has-focus"));
-    group.addEventListener("mouseleave", () => stack.classList.remove("has-focus"));
-  });
-
   initStackFlow(stack);
 
   if (prefersReducedMotion()) return;
@@ -194,48 +180,4 @@ export function initBigName() {
       ch.classList.remove("is-hot");
     });
   });
-}
-
-/* ---------- hero: live counter + variant switcher (local preview only) ---------- */
-export function createCounter() {
-  const el = document.querySelector("[data-counter]");
-  let count = 0;
-  let pending = false;
-  return () => {
-    if (!el) return;
-    count++;
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(() => {
-      el.textContent = count.toLocaleString("pt-BR");
-      pending = false;
-    });
-  };
-}
-
-export function initHeroSwitch() {
-  const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-  const params = new URLSearchParams(location.search);
-  if (!isLocal && !params.has("hero")) return;
-
-  const html = document.documentElement;
-  const current = () => html.dataset.hero ?? "a";
-  const bar = document.createElement("div");
-  bar.className = "hero-switch";
-  bar.innerHTML = `<span>hero</span>${["a", "b", "c"].map((v) => `<button type="button" data-v="${v}">${v.toUpperCase()}</button>`).join("")}`;
-  const sync = () => bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === current())));
-
-  bar.addEventListener("click", (e) => {
-    const v = e.target.closest("button")?.dataset.v;
-    if (!v) return;
-    if (v === "a") delete html.dataset.hero;
-    else html.dataset.hero = v;
-    const url = new URL(location.href);
-    url.searchParams.set("hero", v);
-    history.replaceState(null, "", url);
-    window.scrollTo({ top: 0 });
-    sync();
-  });
-  sync();
-  document.body.append(bar);
 }

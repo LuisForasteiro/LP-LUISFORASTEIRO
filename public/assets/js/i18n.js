@@ -22,7 +22,6 @@ const EN = {
   "hero.cta.contact": "Get in touch →",
   "hero.cta.code": "See the code ↗",
   "hero.status": "Open to new projects — full-time or contract",
-  "hero.panel.count": "records",
 
   "stats.years": "years automating processes",
   "stats.companies": "companies, from IT support to consulting",

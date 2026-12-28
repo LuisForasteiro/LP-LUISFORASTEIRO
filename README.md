@@ -16,6 +16,7 @@ functions/api/contact.js ← POST /api/contact (Cloudflare Pages Function)
 src/contact.js           ← validação + envio (testável)
 tests/                   ← testes (node:test)
 docs/PLANO.md            ← roadmap: SEO, GEO e próximos passos
+extras/hero-variants/    ← heros alternativos B e C (fora do site)
 .claude/skills/          ← skills do Claude Code usadas no projeto
 ```
 
@@ -39,7 +40,7 @@ npm run dev            # http://localhost:8788 (site + /api/contact)
 
 O `npm run dev` lê o `.env` automaticamente. Com as variáveis vazias o site funciona normalmente, mas o formulário responde "não consegui enviar" (`not_configured`), que é o comportamento esperado.
 
-**Comparar opções de hero:** no localhost aparece um seletor `hero A B C` no canto inferior esquerdo. Também dá para abrir direto com `?hero=b` ou `?hero=c`. Em produção o seletor não aparece.
+**Hero:** o site usa a opção A. As opções B (painel) e C (centralizado) estão guardadas em `extras/hero-variants/`, com o passo a passo para trocar.
 
 **Checklist de validação local**
 - [ ] Hero com animação, relógio BRT na lateral direita (desktop)

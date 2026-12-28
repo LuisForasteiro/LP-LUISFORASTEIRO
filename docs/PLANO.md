@@ -27,7 +27,7 @@ Objetivo: ser encontrado. Quando alguém (recrutador, cliente ou uma IA como Cha
 
 ## Pendências (aguardando o Luis)
 
-- [ ] **Escolher o hero (A, B ou C)** → fixar como padrão e remover o seletor
+- [x] Hero A escolhido; B e C guardados em `extras/hero-variants/`
 - [ ] **Trocar os projetos pessoais** da seção 05 pelos definitivos
 - [ ] **Projetos que participou nas empresas** (como funcionavam, resultado): virar estudos de caso dentro de cada experiência ou em `/casos`
 - [ ] **Anti-clone** (`.claude/prompts/anti-clone.md`): decidir o escopo (ver "Decisões registradas")

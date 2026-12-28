@@ -1,0 +1,9 @@
+/* Hero C — centralizado. Ativar com <html data-hero="c"> */
+html[data-hero="c"] .hero__inner { align-items: center; text-align: center; margin-inline: auto; max-width: 980px; }
+html[data-hero="c"] .hero__title { max-width: 18ch; font-size: clamp(42px, 6vw, 92px); }
+html[data-hero="c"] .hero__lede { margin-inline: auto; }
+html[data-hero="c"] .hero__ctas { justify-content: center; }
+html[data-hero="c"] .hero > .hero__canvas {
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, transparent 35%, #000 75%);
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, transparent 35%, #000 75%);
+}
