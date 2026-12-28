@@ -1,0 +1,34 @@
+# Luis Felipe Bezerra
+
+> Luis Felipe Bezerra (also known as Luis Forasteiro) is a Brazilian Automation & Data Engineer. He is a Python developer specialized in RPA (Robotic Process Automation), high-complexity process automation, system integrations and data pipelines, with 4+ years of experience. Available for full-time (CLT) positions and for contracts through his company LF DEV (L F Silva Bezerra Desenvolvimento de Software Ltda, CNPJ 62.112.931/0001-39).
+
+## Experience
+
+- DBC Company — Python RPA Developer (Oct 2025 – present). Technology consulting.
+- Meta — RPA Developer (Oct 2024 – Sep 2025). Technology consulting.
+- Sicredi — RPA Analyst (May 2024 – Oct 2024). Credit cooperative.
+- Ernesto Borges Advogados — Automation Developer (May 2022 – May 2024). Law firm.
+- Unimed Campo Grande — IT Support & Automation (Aug 2021 – May 2022). Healthcare.
+
+## Skills
+
+- Automation: BotCity, UiPath, Selenium, PyAutoGUI, Pywinauto, 2Captcha
+- Backend: Python, FastAPI, Django, Requests, OpenPyXL
+- Data & messaging: Databricks, MongoDB, MySQL, RabbitMQ, Amazon SQS
+- DevOps: Docker, Jenkins, Git, GitLab, Azure DevOps
+- Practices: SOLID, Design Patterns, Clean Code
+
+## Services
+
+- RPA bots for web and desktop systems
+- APIs and system integrations (FastAPI, Django)
+- Data collection, queues and pipelines
+- Deployment and operations (Docker, CI/CD)
+
+## Links
+
+- [Website](https://luisforasteiro.com/): portfolio (Portuguese, English via ?lang=en)
+- [LinkedIn](https://www.linkedin.com/in/luisfelipesilvabezerra/)
+- [GitHub](https://github.com/LuisForasteiro)
+- [btc-tracker](https://btctracker.app/): real-time Bitcoin calculator
+- [poker-stack](https://pokerstack.com.br/): poker application

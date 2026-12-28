@@ -1,0 +1,75 @@
+# Plano — luisforasteiro.com
+
+Objetivo: ser encontrado. Quando alguém (recrutador, cliente ou uma IA como ChatGPT, Claude ou Perplexity) procurar por *automação Python*, *RPA*, *Luis Felipe Bezerra* ou *Luis Forasteiro*, este site deve aparecer e ser citado como fonte.
+
+## Fase 0 — Lançamento (hoje) ✅
+
+- [x] Site novo em HTML/CSS/JS puro, PT + EN
+- [x] Formulário de contato (Pages Function + Resend), com testes
+- [x] SEO técnico base: `<title>`/description, canonical, hreflang, Open Graph + imagem 1200×630, Twitter card
+- [x] Dados estruturados JSON-LD: `Person` + `Organization` (LF DEV) + `WebSite`, com `sameAs` para LinkedIn e GitHub
+- [x] `robots.txt`, `sitemap.xml` e 404
+- [x] `llms.txt` (resumo em Markdown para crawlers de IA)
+- [x] Headers de segurança (CSP, HSTS)
+- [ ] Publicar no Cloudflare Pages e migrar o DNS (README, passos 3 e 4)
+- [ ] Configurar o Resend e testar um envio real
+- [ ] **Revisar as descrições de cada experiência com os dados reais do LinkedIn** (hoje estão genéricas)
+
+## Fase 1 — Indexação (semana 1)
+
+- [ ] **Google Search Console**: adicionar a propriedade `luisforasteiro.com` (verificação por DNS na Cloudflare) e enviar `sitemap.xml`
+- [ ] **Bing Webmaster Tools**: importar do Search Console. O Bing alimenta o ChatGPT Search e o Copilot, então isso conta para GEO
+- [ ] Ativar o **Cloudflare Web Analytics**
+- [ ] Validar os dados estruturados em <https://search.google.com/test/rich-results> e em <https://validator.schema.org>
+- [ ] Testar a prévia de link no LinkedIn: <https://www.linkedin.com/post-inspector/>
+- [ ] Lighthouse ≥ 95 em Performance, Acessibilidade, Boas práticas e SEO
+
+## Fase 2 — Consistência de entidade (semana 1–2)
+
+Buscadores e IAs confiam em quem aparece **igual em todo lugar**.
+
+- [ ] Usar o mesmo nome, cargo e descrição curta no LinkedIn, no GitHub (bio + README de perfil) e no site
+- [ ] Colocar `https://luisforasteiro.com` no campo *website* do LinkedIn e do GitHub
+- [ ] Criar o README de perfil no GitHub (`LuisForasteiro/LuisForasteiro`) com link para o site
+- [ ] Se houver: Google Business Profile da LF DEV, perfil no Workana ou 99Freelas, Stack Overflow e dev.to, sempre com o mesmo link
+
+## Fase 3 — Conteúdo que gera busca (mês 1–3)
+
+Uma página de perfil sozinha só ranqueia para o próprio nome. Para aparecer em buscas como *"como automatizar X com Python"*, o site precisa de conteúdo.
+
+- [ ] Seção **/casos**: 3 estudos de caso anonimizados (problema → solução → resultado em números: horas economizadas, volume processado, erros evitados). É o que mais convence recrutador e o que IAs mais citam
+- [ ] Seção **/notas** (blog leve, em Markdown): artigos práticos, por exemplo:
+  - "Selenium vs BotCity vs UiPath: quando usar cada um"
+  - "Filas para robôs RPA: RabbitMQ vs Amazon SQS na prática"
+  - "Captcha em automação: o que é legítimo e como lidar"
+  - "Do robô ao Databricks: levando dados de RPA para análise"
+- [ ] Cada artigo com JSON-LD `Article`, autor = `#person`, e incluído no `sitemap.xml` e no `llms.txt`
+- [ ] Gerar as páginas com um gerador estático simples (Eleventy ou Astro) **só quando houver o primeiro artigo**; antes disso, HTML puro basta
+
+## Fase 4 — GEO (otimização para IAs generativas)
+
+- [ ] Manter o `llms.txt` atualizado a cada mudança de cargo ou projeto
+- [ ] Criar `llms-full.txt` com o conteúdo completo dos estudos de caso e artigos
+- [ ] Escrever em formato que a IA consegue citar: frases afirmativas, números concretos, perguntas e respostas (*"O que faz um engenheiro de RPA?"*)
+- [ ] Adicionar bloco FAQ com JSON-LD `FAQPage` (ex.: "Você atende como PJ?", "Trabalha remoto?", "Com quais ferramentas de RPA trabalha?")
+- [ ] Testar todo mês: perguntar ao ChatGPT, Perplexity, Claude e Gemini *"Quem é Luis Felipe Bezerra, desenvolvedor RPA?"* e anotar a evolução
+- [ ] Ganhar menções externas: posts no LinkedIn linkando artigos, repositórios open source com link no README, palestras e meetups
+
+## Fase 5 — Melhorias de produto (backlog)
+
+- [ ] Métricas reais nos cards de experiência (ex.: "+X robôs em produção", "Y horas/mês economizadas")
+- [ ] Logos das empresas na timeline (pedir autorização se necessário)
+- [ ] Botão "Baixar CV (PDF)" em PT e EN
+- [ ] Cloudflare Turnstile no formulário, se aparecer spam
+- [ ] Foto profissional (fundo neutro, boa luz). A atual é uma selfie e está em P&B para disfarçar
+- [ ] Versão EN em URL própria (`/en/`) se o mercado internacional virar prioridade: melhor para SEO do que `?lang=en`
+
+## Decisões registradas
+
+| Decisão | Motivo |
+|---|---|
+| HTML/CSS/JS sem framework | Site pequeno, carrega rápido, fácil de manter e de entender |
+| PT no HTML, EN via JS | O Google indexa o PT (mercado principal); o EN atende recrutadores de fora sem duplicar páginas |
+| Cloudflare Pages + Functions | Grátis, CDN global, deploy por `git push`, formulário sem servidor |
+| Resend para e-mail | API simples, plano grátis, suporta domínio próprio |
+| Visual "editorial híbrido" | Inspirado em gabrielgreco.com (seções numeradas, tom direto), landonorris.com (serifa + acento lima) e andreebel.de (canvas no hero, mono) |

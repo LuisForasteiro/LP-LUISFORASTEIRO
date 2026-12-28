@@ -1,0 +1,6 @@
+# Humans and crawlers welcome. AI crawlers too: this site exists to be found.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://luisforasteiro.com/sitemap.xml

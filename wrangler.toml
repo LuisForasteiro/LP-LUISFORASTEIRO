@@ -1,0 +1,6 @@
+# Cloudflare Pages project config.
+# Secrets (RESEND_API_KEY etc.) are NOT stored here: locally they come from .env,
+# in production they are set in the Cloudflare dashboard (or `wrangler pages secret put`).
+name = "luisforasteiro"
+pages_build_output_dir = "./public"
+compatibility_date = "2025-12-01"

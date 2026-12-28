@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# deps / tooling
+node_modules/
+.wrangler/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# local Claude settings
+.claude/settings.local.json
+
+# crash dumps
+*.stackdump
