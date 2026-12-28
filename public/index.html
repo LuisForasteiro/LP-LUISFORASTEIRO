@@ -332,6 +332,48 @@
                 <li>Pywinauto, OpenPyXL, Requests e Django; dados em MongoDB e SQL.</li>
                 <li>Build automatizado com Jenkins.</li>
               </ul>
+
+              <article class="case reveal">
+                <header class="case__head">
+                  <span class="case__num">4.1</span>
+                  <h4 class="case__title" data-i18n="case.eb1.title">Monitor de situação cadastral de CPF e CNPJ</h4>
+                  <span class="case__tag" data-i18n="case.eb1.tag">robô diário · Receita Federal</span>
+                </header>
+
+                <dl class="case__metrics">
+                  <div><dt>100–200</dt><dd data-i18n="case.eb1.m1">consultas por dia, sem ninguém operando</dd></div>
+                  <div><dt>5 → ~2 min</dt><dd data-i18n="case.eb1.m2">por consulta, de manual para robô</dd></div>
+                  <div><dt>≈ 8–16 h</dt><dd data-i18n="case.eb1.m3">de trabalho manual liberadas por dia*</dd></div>
+                </dl>
+
+                <ol class="case__flow" aria-label="Fluxo da automação">
+                  <li><b>01</b><span data-i18n="case.eb1.f1">Planilha da área</span></li>
+                  <li><b>02</b><span>MongoDB</span></li>
+                  <li><b>03</b><span data-i18n="case.eb1.f3">Robô a cada hora (BotCity)</span></li>
+                  <li><b>04</b><span data-i18n="case.eb1.f4">Portal + quebra de captcha</span></li>
+                  <li><b>05</b><span data-i18n="case.eb1.f5">Excel por e-mail se irregular</span></li>
+                </ol>
+
+                <div class="case__grid">
+                  <div>
+                    <h5 data-i18n="case.before">Antes</h5>
+                    <p data-i18n="case.eb1.before">A área verificava à mão, um documento por vez, se o CPF ou CNPJ de clientes e partes estava regular na Receita Federal (suspenso, cancelado, inapto, nulo). Cada consulta levava cerca de 5 minutos, com captcha no meio.</p>
+                  </div>
+                  <div>
+                    <h5 data-i18n="case.built">O que construí</h5>
+                    <p data-i18n="case.eb1.built">Um robô em Python e Selenium, orquestrado pela BotCity, que lê a planilha mantida pela área, guarda os documentos no MongoDB e, a cada hora, consulta a situação de cada um no portal, resolvendo o captcha pela API do 2Captcha. Também conduzi a migração do robô legado (WDG) para Python, em 2022, quando adotamos a BotCity ainda no início da plataforma.</p>
+                  </div>
+                  <div>
+                    <h5 data-i18n="case.result">Resultado</h5>
+                    <p data-i18n="case.eb1.result">De 100 a 200 consultas por dia rodando sozinhas, cada uma em cerca de 2 minutos. A área parou de procurar problema: só recebe um Excel por e-mail quando algum documento está irregular, e age direto nele.</p>
+                  </div>
+                </div>
+
+                <footer class="case__foot">
+                  <ul class="case__stack"><li>Python</li><li>Selenium</li><li>BotCity</li><li>MongoDB</li><li>2Captcha</li><li>GitLab</li></ul>
+                  <p class="case__note" data-i18n="case.eb1.note">* Estimativa: 100–200 consultas × ~5 min manuais ≈ 180–360 h por mês, em 22 dias úteis.</p>
+                </footer>
+              </article>
             </div>
           </li>
 

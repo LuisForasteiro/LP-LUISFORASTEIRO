@@ -70,6 +70,23 @@ const EN = {
   "exp.eb.bullets":
     "<li>Automated download of lawsuit files and payment receipts with Selenium and BotCity.</li><li>Captcha solving with 2Captcha and automated authenticator (2FA) capture.</li><li>Pywinauto, OpenPyXL, Requests and Django; data in MongoDB and SQL.</li><li>Automated builds with Jenkins.</li>",
 
+  "case.before": "Before",
+  "case.built": "What I built",
+  "case.result": "Result",
+  "case.eb1.title": "CPF and CNPJ registration status monitor",
+  "case.eb1.tag": "daily bot · Brazilian Federal Revenue",
+  "case.eb1.m1": "lookups per day, nobody operating",
+  "case.eb1.m2": "per lookup, from manual to bot",
+  "case.eb1.m3": "of manual work freed per day*",
+  "case.eb1.f1": "Team spreadsheet",
+  "case.eb1.f3": "Hourly bot (BotCity)",
+  "case.eb1.f4": "Portal + captcha solving",
+  "case.eb1.f5": "Excel by email if irregular",
+  "case.eb1.before": "The team checked by hand, one document at a time, whether the CPF or CNPJ (Brazilian individual and company tax IDs) of clients and counterparties was in good standing with the Federal Revenue (suspended, cancelled, unfit, null). Each lookup took about 5 minutes, with a captcha in the way.",
+  "case.eb1.built": "A Python and Selenium bot, orchestrated by BotCity, that reads the spreadsheet kept by the team, stores the documents in MongoDB and, every hour, checks each one's status on the government portal, solving the captcha through the 2Captcha API. I also led the migration of the legacy bot (WDG) to Python in 2022, when we adopted BotCity in the platform's early days.",
+  "case.eb1.result": "100 to 200 lookups a day running on their own, about 2 minutes each. The team stopped hunting for problems: it only gets an Excel file by email when a document is irregular, and acts on it directly.",
+  "case.eb1.note": "* Estimate: 100–200 lookups × ~5 manual minutes ≈ 180–360 hours per month, over 22 business days.",
+
   "exp.unimed.summary": "Support for the corporate systems of a healthcare cooperative. My first contact with production systems and with the real cost of repetitive work.",
   "exp.unimed.chip": "IT support",
   "exp.linkedin": "Full history on LinkedIn ↗",
