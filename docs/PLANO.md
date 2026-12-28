@@ -11,8 +11,8 @@ Objetivo: ser encontrado. Quando alguém (recrutador, cliente ou uma IA como Cha
 - [x] `robots.txt`, `sitemap.xml` e 404
 - [x] `llms.txt` (resumo em Markdown para crawlers de IA)
 - [x] Headers de segurança (CSP, HSTS)
-- [ ] Publicar no Cloudflare Pages e migrar o DNS (README, passos 3 e 4)
-- [ ] Configurar o Resend e testar um envio real
+- [x] Publicado no Cloudflare Pages (deploy automático a cada push) com DNS na Cloudflare — 28/12/2026
+- [x] Resend configurado e testado em produção
 - [ ] **Revisar as descrições de cada experiência com os dados reais do LinkedIn** (hoje estão genéricas)
 
 ## Rodada 2 — ajustes do Luis (28/12/2026) ✅
@@ -33,11 +33,19 @@ Objetivo: ser encontrado. Quando alguém (recrutador, cliente ou uma IA como Cha
 - [x] Anti-clone: decidido manter só as proteções compatíveis com SEO (headers, CSP). Modo prévia não será aplicado
 - [ ] Passo a passo do **CI/CD na Cloudflare** (deploy automático a cada push), explicado em detalhe
 
+## Produção (28/12/2026) ✅
+
+- `luisforasteiro.com` e `www` servidos pelo Pages, SSL automático, http→https
+- Cache Rule "Pages - sem cache da zona" (bypass) — sem ela, CSS/JS ficavam até 4h desatualizados após deploy
+- Browser Cache TTL: Respect Existing Headers
+- Rate limiting em `/api/contact`: 3 req / 10 s por IP → block 10 s
+- Lighthouse (mobile): SEO 100 · Boas práticas 100 · Agentic 100 · Acessibilidade 97→100 (contraste do ticker corrigido) · LCP 0,56 s · CLS 0
+
 ## Fase 1 — Indexação (semana 1)
 
 - [ ] **Google Search Console**: adicionar a propriedade `luisforasteiro.com` (verificação por DNS na Cloudflare) e enviar `sitemap.xml`
 - [ ] **Bing Webmaster Tools**: importar do Search Console. O Bing alimenta o ChatGPT Search e o Copilot, então isso conta para GEO
-- [ ] Ativar o **Cloudflare Web Analytics**
+- [x] Cloudflare Web Analytics ativado (injetado pelo Pages)
 - [ ] Validar os dados estruturados em <https://search.google.com/test/rich-results> e em <https://validator.schema.org>
 - [ ] Testar a prévia de link no LinkedIn: <https://www.linkedin.com/post-inspector/>
 - [ ] Lighthouse ≥ 95 em Performance, Acessibilidade, Boas práticas e SEO
